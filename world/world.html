@@ -1,15 +1,38 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <meta name="description" content="Explore an interactive world map — click any country to learn about its capital, population, currency and more.">
+    <title>World Map – One Stop Solution</title>
+
+    <!-- jsVectorMap CSS -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/jsvectormap/dist/jsvectormap.min.css">
+
+    <!-- Page styles -->
+    <link rel="stylesheet" href="world.css">
+
+    <!-- React + ReactDOM (production UMD) -->
+    <script src="https://unpkg.com/react@18/umd/react.production.min.js" crossorigin></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js" crossorigin></script>
+
+    <!-- Babel standalone – transpiles JSX in-browser -->
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
 </head>
+
 <body>
+
+    <!-- jsVectorMap must be loaded before the React component that uses it -->
     <script src="https://cdn.jsdelivr.net/npm/jsvectormap"></script>
-<script src="https://cdn.jsdelivr.net/npm/jsvectormap/dist/maps/world.js"></script>
-<div id="world-map" style="width: 100%; height: 600px;"></div>
-<script src="world.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/jsvectormap/dist/maps/world.js"></script>
+
+    <!-- React mounts here -->
+    <div id="root"></div>
+
+    <!-- World Map React App (Babel transpiles JSX at runtime) -->
+    <script type="text/babel" src="world.js"></script>
+
 </body>
+
 </html>

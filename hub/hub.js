@@ -193,3 +193,12 @@ document.addEventListener('mousemove', (e) => {
         lastTrailY = e.clientY;
     }
 });
+
+const bubbles = document.querySelectorAll(".bubble");
+
+bubbles.forEach((bubble, index) => {
+    const slideDelay = index * 0.4;
+    const floatDelay = 0.15 + index * 0.1;
+
+    bubble.style.animationDelay = `${slideDelay}s, ${floatDelay}s`;
+});
