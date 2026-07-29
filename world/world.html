@@ -6,7 +6,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Explore an interactive world map — click any country to learn about its capital, population, currency and more.">
     <title>World Map – One Stop Solution</title>
-
+    <a href="../index.html" class="back-btn" aria-label="Back to main menu">← Back</a>
+    
     <!-- jsVectorMap CSS -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/jsvectormap/dist/jsvectormap.min.css">
 
@@ -23,12 +24,19 @@
 
 <body>
 
+
     <!-- jsVectorMap must be loaded before the React component that uses it -->
     <script src="https://cdn.jsdelivr.net/npm/jsvectormap"></script>
     <script src="https://cdn.jsdelivr.net/npm/jsvectormap/dist/maps/world.js"></script>
 
+    <!-- d3 – used for rendering GeoJSON drill-down maps -->
+    <script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js"></script>
+
     <!-- React mounts here -->
     <div id="root"></div>
+
+    <!-- ISO alpha-2 → alpha-3 lookup (must load before world.js) -->
+    <script src="iso-codes.js"></script>
 
     <!-- World Map React App (Babel transpiles JSX at runtime) -->
     <script type="text/babel" src="world.js"></script>

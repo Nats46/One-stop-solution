@@ -34,6 +34,7 @@ body {
 #world-map {
     width: 100%;
     height: 100vh;
+    height: 100dvh; /* mobile: excludes browser chrome */
 }
 
 /* ── Modal overlay ──────────────────────────────────────── */
@@ -70,7 +71,12 @@ body {
         0 25px 60px rgba(0,0,0,0.5),
         0 0 0 1px rgba(255,255,255,0.06) inset;
     padding: 0;
-    overflow: hidden;
+    max-height: 92vh;
+    max-height: 92dvh;
+    overflow-x: hidden;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255, 255, 255, 0.25) transparent;
     animation: cardIn 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
     backdrop-filter: blur(20px);
     -webkit-backdrop-filter: blur(20px);
@@ -87,6 +93,8 @@ body {
     height: 180px;
     overflow: hidden;
     position: relative;
+    flex-shrink: 0;
+    border-radius: 19px 19px 0 0; /* card scrolls now, so clip its own corners */
 }
 
 .modal-flag-wrap img {
@@ -237,3 +245,308 @@ body {
 }
 
 .modal-error .error-icon { font-size: 2.5rem; }
+
+/* ── Boundary data section ────────────────────────────────── */
+.modal-boundaries {
+    margin-top: 20px;
+    padding-top: 16px;
+    border-top: 1px solid rgba(255,255,255,0.12);
+}
+
+.boundaries-title {
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: #7dd3fc;
+    font-weight: 600;
+    margin-bottom: 12px;
+}
+
+.boundaries-note {
+    color: #94a3b8;
+    font-size: 0.85rem;
+}
+
+.boundary-facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+.boundary-fact {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: #e2e8f0;
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 999px;
+    padding: 4px 12px;
+}
+
+.boundary-levels {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.boundary-level-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 12px;
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 10px;
+    transition: background 0.2s ease;
+}
+
+.boundary-level-row:hover {
+    background: rgba(255,255,255,0.11);
+}
+
+.level-badge {
+    flex-shrink: 0;
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: #0f172a;
+    background: #7dd3fc;
+    border-radius: 6px;
+    padding: 2px 8px;
+}
+
+.level-name {
+    flex: 1;
+    min-width: 0;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #f1f5f9;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.level-units {
+    color: #94a3b8;
+    font-weight: 500;
+}
+
+.level-link {
+    flex-shrink: 0;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: #7dd3fc;
+    text-decoration: none;
+}
+
+.level-link:hover {
+    text-decoration: underline;
+}
+
+/* ── Level row "View map" button ──────────────────────────── */
+.level-map-btn {
+    flex-shrink: 0;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: #0f172a;
+    background: #7dd3fc;
+    border: none;
+    border-radius: 8px;
+    padding: 4px 12px;
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.15s ease;
+}
+
+.level-map-btn:hover {
+    background: #bae6fd;
+    transform: translateY(-1px);
+}
+
+/* ── Drill-down map overlay ───────────────────────────────── */
+.drilldown-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.65);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1100;
+    animation: overlayIn 0.22s ease;
+}
+
+.drilldown-card {
+    position: relative;
+    width: min(1060px, 94vw);
+    height: min(760px, 88vh);
+    height: min(760px, 88dvh);
+    display: flex;
+    flex-direction: column;
+    background: linear-gradient(135deg,
+        rgba(255,255,255,0.12) 0%,
+        rgba(255,255,255,0.06) 100%);
+    border: 1px solid rgba(255,255,255,0.18);
+    border-radius: 20px;
+    box-shadow:
+        0 25px 60px rgba(0,0,0,0.5),
+        0 0 0 1px rgba(255,255,255,0.06) inset;
+    overflow: hidden;
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    animation: cardIn 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.drilldown-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 18px 24px;
+    border-bottom: 1px solid rgba(255,255,255,0.12);
+}
+
+.drilldown-title {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #f1f5f9;
+    letter-spacing: -0.01em;
+}
+
+.drilldown-subtitle {
+    font-size: 0.78rem;
+    color: #94a3b8;
+    margin-top: 2px;
+}
+
+.drilldown-body {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 20px 20px;
+}
+
+.drilldown-svg {
+    width: 100%;
+    height: 100%;
+}
+
+.drilldown-unit {
+    fill: rgba(125, 211, 252, 0.18);
+    stroke: rgba(125, 211, 252, 0.55);
+    stroke-width: 0.6;
+    cursor: pointer;
+    transition: fill 0.15s ease;
+}
+
+.drilldown-unit:hover,
+.drilldown-unit.hovered {
+    fill: rgba(125, 211, 252, 0.5);
+}
+
+.drilldown-tooltip {
+    position: fixed;
+    z-index: 1200;
+    pointer-events: none;
+    background: rgba(10, 15, 30, 0.85);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 8px;
+    padding: 4px 10px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #f1f5f9;
+    max-width: 78vw;
+    white-space: normal;
+}
+
+.drilldown-note {
+    color: #94a3b8;
+    font-size: 0.82rem;
+}
+
+/* ── Responsive: tablets ────────────────────────────────── */
+@media (max-width: 900px) {
+    .drilldown-card {
+        width: 96vw;
+        height: 90vh;
+        height: 90dvh;
+    }
+}
+
+/* ── Responsive: phones ─────────────────────────────────── */
+@media (max-width: 640px) {
+    .modal-card {
+        width: 94vw;
+        max-height: 90vh;
+        max-height: 90dvh;
+    }
+
+    .modal-flag-wrap {
+        height: 130px;
+    }
+
+    .modal-body {
+        padding: 18px 20px 22px;
+    }
+
+    .modal-country-name {
+        font-size: 1.35rem;
+    }
+
+    .modal-region {
+        margin-bottom: 14px;
+    }
+
+    .modal-info {
+        gap: 8px;
+    }
+
+    .modal-info-row {
+        padding: 8px 12px;
+        gap: 10px;
+    }
+
+    .info-icon {
+        font-size: 1.1rem;
+        width: 26px;
+    }
+
+    .modal-loading {
+        padding: 32px 20px;
+    }
+
+    .drilldown-card {
+        width: 96vw;
+        height: 92vh;
+        height: 92dvh;
+        border-radius: 16px;
+    }
+
+    .drilldown-header {
+        padding: 14px 16px;
+        gap: 10px;
+    }
+
+    .drilldown-title {
+        font-size: 1rem;
+    }
+
+    .drilldown-body {
+        padding: 8px 10px 14px;
+    }
+}
+
+/* ── Responsive: short landscape windows ────────────────── */
+@media (max-height: 520px) {
+    .modal-flag-wrap {
+        height: 110px;
+    }
+
+    .drilldown-card {
+        height: 96vh;
+        height: 96dvh;
+    }
+}
